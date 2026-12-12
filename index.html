@@ -315,9 +315,9 @@ h2 em{font-style:normal;color:var(--teal)}
 .dv{margin-top:22px}
 .dv .tabs{margin-bottom:14px}
 .dv .tab{font-size:16px;padding:8px 16px}
-.dshot{border:1px solid var(--line2);border-radius:6px;padding:8px;background:var(--white);cursor:zoom-in;display:flex;justify-content:center;align-items:center;position:relative}
-.dshot img{display:block;width:auto;max-width:100%;max-height:440px}
-.dshot .zoom{position:absolute;left:18px;top:18px;background:var(--amber);color:var(--ink);font:700 14px var(--sans);padding:4px 12px;border-radius:999px}
+.dshot{border:1px solid var(--line2);border-radius:6px;padding:6px;background:var(--white);cursor:zoom-in;display:flex;justify-content:center;align-items:center;position:relative;width:fit-content;margin:0 auto}
+.dshot img{display:block;height:520px;width:auto;max-width:100%;object-fit:contain}
+.dshot .zoom{position:absolute;left:auto;right:14px;bottom:-13px;top:auto;background:var(--amber);color:var(--ink);font:700 12px var(--sans);letter-spacing:.02em;padding:3px 11px;border-radius:999px;box-shadow:0 2px 8px rgba(11,26,51,.12);transition:transform .24s cubic-bezier(.16,.84,.24,1)}.dshot:hover .zoom{transform:translateY(2px)}
 /* ---------- impact ---------- */
 .imp{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 26px;margin-top:30px}
 .imp .it{border-top:1px solid var(--line2);padding-top:16px}
@@ -356,6 +356,27 @@ h2 em{font-style:normal;color:var(--teal)}
 .sh img{display:block;width:100%;height:400px;object-fit:contain;object-position:center;background:#fff}
 .sh figcaption{font:700 15px var(--sans);color:var(--muted);padding:11px 16px;border-top:1px solid var(--line2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
+</style>
+
+<style id="motion5">
+/* ===== v5 motion system: one easing family, one primary motion per moment ===== */
+:root{--e:cubic-bezier(.16,.84,.24,1);--e-soft:cubic-bezier(.22,.61,.36,1);
+      --t-in:.7s;--t-in-slow:.82s;--t-ui:.24s;--stagger:.07s}
+/* slide-to-slide: keep the deck's own cross-fade, just crisper */
+.slide{transition:opacity .5s var(--e-soft),transform .78s var(--e),filter .5s var(--e-soft),visibility 0s .78s}
+.slide.active{transition-delay:0s}
+/* ambient drift on the dark slides only (very slow, never grabs attention) */
+.slide.dark .glow{animation:glowDrift 26s var(--e-soft) infinite alternate}
+@keyframes glowDrift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(46px,-34px,0) scale(1.07)}}
+/* gentle lift on the content blocks while the mouse is over them */
+.card,.kpi,.df,.sh{transition:transform var(--t-ui) var(--e),box-shadow var(--t-ui) var(--e),border-color var(--t-ui) var(--e)}
+@media (hover:hover){
+  .card:hover,.kpi:hover,.sh:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(11,26,51,.10)}
+  .dark .card:hover{box-shadow:0 12px 28px rgba(0,0,0,.35)}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
 </style>
 </head>
 <body>
@@ -458,12 +479,12 @@ h2 em{font-style:normal;color:var(--teal)}
 <h2 class="rise" style="--d:.08s">سنتين من فواتير <em>سوبر ماركت</em></h2>
 <p class="sub rise" style="--d:.16s">دي الأرقام اللي المشروع كله مبني عليها: فواتير الشراء يوم بيوم، والمنتجات، والعملاء، والفروع.</p>
 <div class="kpis rise" style="--d:.24s">
- <div class="kpi"><div class="k">عميل</div><div class="v">7K</div></div>
- <div class="kpi"><div class="k">فاتورة</div><div class="v">136K</div></div>
- <div class="kpi"><div class="k">صنف في الفاتورة</div><div class="v">13</div></div>
- <div class="kpi"><div class="k">منتج</div><div class="v">133</div></div>
- <div class="kpi"><div class="k">فرع</div><div class="v">26</div></div>
- <div class="kpi"><div class="k">سنين</div><div class="v">2</div></div>
+ <div class="kpi"><div class="k">عميل</div><div class="v" data-c="7" data-f="K0">7K</div></div>
+ <div class="kpi"><div class="k">فاتورة</div><div class="v" data-c="136" data-f="K0">136K</div></div>
+ <div class="kpi"><div class="k">صنف في الفاتورة</div><div class="v" data-c="13" data-f="comma0">13</div></div>
+ <div class="kpi"><div class="k">منتج</div><div class="v" data-c="133" data-f="comma0">133</div></div>
+ <div class="kpi"><div class="k">فرع</div><div class="v" data-c="26" data-f="comma0">26</div></div>
+ <div class="kpi"><div class="k">سنين</div><div class="v" data-c="2" data-f="comma0">2</div></div>
 </div>
 <div class="cards rise" style="--d:.32s;grid-template-columns:1fr 1fr;margin-top:26px">
  <div class="card"><div class="tg"></div><h3>إيه اللي في الفاتورة؟</h3><p>تاريخ، عميل، فرع، منتج، كمية، سعر، خصم. الفاتورة الواحدة فيها 13 صنف في المتوسط، ومتوسط قيمتها 550 جنيه.</p></div>
@@ -493,10 +514,10 @@ h2 em{font-style:normal;color:var(--teal)}
 <h2 class="rise" style="--d:.08s;font-size:44px">الملف الخام.. <em>كان فيه شغل كتير</em></h2>
 <p class="sub rise" style="--d:.16s">قبل أي تحليل، كل ملف من الأربعة اتظبط لوحده: القيم الناقصة، والتكرار، والأرقام اللي مش منطقية، وصيغ الأسماء والتواريخ.</p>
 <div class="kpis rise" style="--d:.24s;grid-template-columns:repeat(4,1fr)">
- <div class="kpi"><div class="k">سطر خام</div><div class="v">831,100</div></div>
- <div class="kpi"><div class="k">سطر فيه قيمة ناقصة</div><div class="v">32,258</div></div>
- <div class="kpi"><div class="k">سطر مكرر</div><div class="v">12,246</div></div>
- <div class="kpi"><div class="k">سطر بعد التنضيف</div><div class="v">814,929</div></div>
+ <div class="kpi"><div class="k">سطر خام</div><div class="v" data-c="831100" data-f="comma0">831,100</div></div>
+ <div class="kpi"><div class="k">سطر فيه قيمة ناقصة</div><div class="v" data-c="32258" data-f="comma0">32,258</div></div>
+ <div class="kpi"><div class="k">سطر مكرر</div><div class="v" data-c="12246" data-f="comma0">12,246</div></div>
+ <div class="kpi"><div class="k">سطر بعد التنضيف</div><div class="v" data-c="814929" data-f="comma0">814,929</div></div>
 </div>
 <div class="cards rise" style="--d:.32s;grid-template-columns:1fr 1fr;margin-top:24px">
  <div class="card"><div class="tg"></div><h3>اسم الفرع والتاريخ</h3><p>نفس الفرع كان مكتوب بـ125 طريقة مختلفة لـ25 فرع، والتاريخ كان بـ5 صيغ. اتوحّدوا لاسم واحد وصيغة واحدة.</p></div>
@@ -514,10 +535,10 @@ h2 em{font-style:normal;color:var(--teal)}
 <h2 class="rise" style="--d:.08s;font-size:44px">أربع ملفات.. <em>جدول واحد</em></h2>
 <p class="sub rise" style="--d:.16s">بعد ما كل ملف بقى نضيف، الخطوة التانية توصلهم ببعض وتتأكد إن كل سطر ليه معنى كامل.</p>
 <div class="kpis rise" style="--d:.24s;grid-template-columns:repeat(4,1fr)">
- <div class="kpi"><div class="k">ملفات اتوصلت</div><div class="v">4</div></div>
- <div class="kpi"><div class="k">سطر في الجدول</div><div class="v">814,912</div></div>
- <div class="kpi"><div class="k">عمود</div><div class="v">33</div></div>
- <div class="kpi"><div class="k">سطر اترفض</div><div class="v">17</div></div>
+ <div class="kpi"><div class="k">ملفات اتوصلت</div><div class="v" data-c="4" data-f="comma0">4</div></div>
+ <div class="kpi"><div class="k">سطر في الجدول</div><div class="v" data-c="814912" data-f="comma0">814,912</div></div>
+ <div class="kpi"><div class="k">عمود</div><div class="v" data-c="33" data-f="comma0">33</div></div>
+ <div class="kpi"><div class="k">سطر اترفض</div><div class="v" data-c="17" data-f="comma0">17</div></div>
 </div>
 <div class="cards rise" style="--d:.32s;grid-template-columns:1fr 1fr;margin-top:24px">
  <div class="card"><div class="tg"></div><h3>الربط</h3><p>كل سطر بيع بقى جنبه العميل وسنه ومفضلته، وتكلفة المنتج وفئته، ومنطقة الفرع. من غير ما حد يفتح ملف تاني.</p></div>
@@ -558,11 +579,11 @@ h2 em{font-style:normal;color:var(--teal)}
 <div class="kicker rise"><i></i><span>الصورة الكاملة</span><span class="who"><span class="wl">بيقدّم</span><b>روان باسم محمد عبدالستار</b></span></div>
 <h2 class="rise" style="--d:.08s;font-size:46px">السنتين في <em>5 أرقام</em></h2>
 <div class="kpis rise" style="--d:.16s;grid-template-columns:repeat(5,1fr);margin-top:22px">
- <div class="kpi"><div class="k">إجمالي الإيراد</div><div class="v">75.14M</div></div>
- <div class="kpi"><div class="k">إجمالي الربح</div><div class="v">20.10M</div></div>
- <div class="kpi"><div class="k">هامش الربح</div><div class="v">26.75%</div></div>
- <div class="kpi"><div class="k">متوسط الفاتورة</div><div class="v">550.75</div></div>
- <div class="kpi"><div class="k">عملاء</div><div class="v">7K</div></div>
+ <div class="kpi"><div class="k">إجمالي الإيراد</div><div class="v" data-c="75.14" data-f="M2">75.14M</div></div>
+ <div class="kpi"><div class="k">إجمالي الربح</div><div class="v" data-c="20.10" data-f="M2">20.10M</div></div>
+ <div class="kpi"><div class="k">هامش الربح</div><div class="v" data-c="26.75" data-f="pct2">26.75%</div></div>
+ <div class="kpi"><div class="k">متوسط الفاتورة</div><div class="v" data-c="550.75" data-f="comma2">550.75</div></div>
+ <div class="kpi"><div class="k">عملاء</div><div class="v" data-c="7" data-f="K0">7K</div></div>
 </div>
 <div class="charts rise" style="--d:.24s;margin-top:22px">
  <div class="chart"><h4>الإيراد بالشهر (مليون جنيه)</h4><div class="mbars" id="mbars"></div><div class="mlab" id="mlab"></div><div class="cap">مارس أعلى شهر في السنة: 9.8M</div></div>
@@ -633,9 +654,9 @@ h2 em{font-style:normal;color:var(--teal)}
 <h2 class="rise" style="--d:.08s">لكل عميل.. <em>قايمة مخصوصة</em></h2>
 <p class="sub rise" style="--d:.16s;font-size:21px">الموديل بيتوقّع كل عميل هيشتري إيه الشهر اللي بعده، وبيطلّع له 10 منتجات، ومن غير اللي اشتراه قبل كده.</p>
 <div class="deepstats rise" style="--d:.24s">
- <div class="ds"><div class="v">6,993</div><div class="l">عميل ليه قايمة من الموديل</div></div>
- <div class="ds"><div class="v">6,982</div><div class="l">قايمة مختلفة، يعني تقريبًا كل عميل لوحده</div></div>
- <div class="ds"><div class="v">10</div><div class="l">منتجات في القايمة، من غير اللي اشتراه</div></div>
+ <div class="ds"><div class="v" data-c="6993" data-f="comma0">6,993</div><div class="l">عميل ليه قايمة من الموديل</div></div>
+ <div class="ds"><div class="v" data-c="6982" data-f="comma0">6,982</div><div class="l">قايمة مختلفة، يعني تقريبًا كل عميل لوحده</div></div>
+ <div class="ds"><div class="v" data-c="10" data-f="comma0">10</div><div class="l">منتجات في القايمة، من غير اللي اشتراه</div></div>
 </div>
 <div class="cmpwrap rise" style="--d:.32s">
  <div class="cmp">
@@ -769,12 +790,12 @@ h2 em{font-style:normal;color:var(--teal)}
 <h2 class="rise" style="--d:.08s;font-size:46px">من رقم.. <em>لقرار</em></h2>
 <p class="sub rise" style="--d:.16s;font-size:21px">كل رقم هنا جنبه القرار اللي بيطلع منه. الأرقام من التحليل ومن لوحة Power BI، والنسب محسوبة منها على طول.</p>
 <div class="imp rise" style="--d:.24s">
- <div class="it"><div class="v">83.07%</div><h3>Champions لوحدهم أغلب الإيراد</h3><p>2,980 عميل من 7 آلاف. القرار: برنامج احتفاظ ليهم قبل أي حاجة.</p></div>
- <div class="it"><div class="v">30.7%</div><h3>عملاء At Risk</h3><p>2,149 عميل. القرار: حملة رجوع مخصوصة بدل خصم عام على الكل.</p></div>
- <div class="it"><div class="v">60.23%</div><h3>فواتير فيها خصم</h3><p>الخصم متوسطه 3.35%. القرار: خصم مربوط بباقة، مش خصم على أي حاجة.</p></div>
- <div class="it"><div class="v">84.98%</div><h3>البيع جوه الفرع</h3><p>يعني التوصيل والاستلام أونلاين مع بعض حوالي 15% بس. القرار: الباقات تتحسب للكاشير الأول.</p></div>
- <div class="it"><div class="v">44.6%</div><h3>القاهرة الكبرى</h3><p>33.54 من 75.14 مليون. القرار: الفروع دي أولوية في أي تجربة جديدة.</p></div>
- <div class="it"><div class="v">70.29%</div><h3>إيراد أعضاء الولاء</h3><p>القرار: أي عرض جديد يبدأ من برنامج الولاء.</p></div>
+ <div class="it"><div class="v" data-c="83.07" data-f="pct2">83.07%</div><h3>Champions لوحدهم أغلب الإيراد</h3><p>2,980 عميل من 7 آلاف. القرار: برنامج احتفاظ ليهم قبل أي حاجة.</p></div>
+ <div class="it"><div class="v" data-c="30.7" data-f="pct1">30.7%</div><h3>عملاء At Risk</h3><p>2,149 عميل. القرار: حملة رجوع مخصوصة بدل خصم عام على الكل.</p></div>
+ <div class="it"><div class="v" data-c="60.23" data-f="pct2">60.23%</div><h3>فواتير فيها خصم</h3><p>الخصم متوسطه 3.35%. القرار: خصم مربوط بباقة، مش خصم على أي حاجة.</p></div>
+ <div class="it"><div class="v" data-c="84.98" data-f="pct2">84.98%</div><h3>البيع جوه الفرع</h3><p>يعني التوصيل والاستلام أونلاين مع بعض حوالي 15% بس. القرار: الباقات تتحسب للكاشير الأول.</p></div>
+ <div class="it"><div class="v" data-c="44.6" data-f="pct1">44.6%</div><h3>القاهرة الكبرى</h3><p>33.54 من 75.14 مليون. القرار: الفروع دي أولوية في أي تجربة جديدة.</p></div>
+ <div class="it"><div class="v" data-c="70.29" data-f="pct2">70.29%</div><h3>إيراد أعضاء الولاء</h3><p>القرار: أي عرض جديد يبدأ من برنامج الولاء.</p></div>
 </div>
 <div class="foot"><span>RETAIL INTELLIGENCE</span><span class="num">21 / 25</span></div>
 </section>
@@ -933,6 +954,111 @@ $('#lightbox').onclick=()=>$('#lightbox').classList.remove('on');
 /* boot */
 const h=parseInt((location.hash||'').replace('#',''),10);
 go(isNaN(h)?0:h-1);
+</script>
+
+<script id="motion5js">
+(function(){
+  var STILL = /[?&]still/.test(location.search);
+  var RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (STILL || RM || !window.Element || !Element.prototype.animate) return;
+
+  var EASE = 'cubic-bezier(.16,.84,.24,1)';
+  var GROUPS = ['.kpis > .kpi', '.cards > .card', '.defs > .df', '.rgrid > .ri', '.charts > .chart',
+                '.qs > .q', '.steps > .ps', '.shots > .sh', '.parts > .pt', '.tabs > .tab', '.hbar', '.seg'];
+
+  function anim(el, kf, dur, delay){
+    try { el.animate(kf, {duration: dur, delay: delay, easing: EASE, fill: 'both'}); } catch(e){}
+  }
+
+  function countUp(el){
+    var to = parseFloat(el.getAttribute('data-c')), f = el.getAttribute('data-f') || 'comma0';
+    if (isNaN(to)) return;
+    var dec = parseInt(f.replace(/\D/g,''), 10) || 0;
+    var suf = f.indexOf('pct') === 0 ? '%' : f.indexOf('M') === 0 ? 'M' : f.indexOf('K') === 0 ? 'K' : '';
+    function out(v){
+      if (suf === 'M' || suf === 'K') return v.toFixed(dec) + suf;
+      if (suf === '%') return v.toFixed(dec) + '%';
+      return v.toLocaleString('en-US', {minimumFractionDigits: dec, maximumFractionDigits: dec});
+    }
+    var t0 = null, dur = 1000;
+    function step(t){
+      if (t0 === null) t0 = t;
+      var p = Math.min(1, (t - t0) / dur);
+      var e = 1 - Math.pow(1 - p, 3);
+      el.textContent = out(to * e);
+      if (p < 1) requestAnimationFrame(step); else el.textContent = out(to);
+    }
+    el.textContent = out(0);
+    requestAnimationFrame(step);
+  }
+
+  function enter(sl){
+    if (!sl || sl.__done === undefined) {}
+    var i = 0, d;
+
+    // headline block: kicker, title, subtitle - a touch slower, they set the moment
+    var head = sl.querySelectorAll('.kicker, h1, h2, .sub, .vcap');
+    Array.prototype.forEach.call(head, function(el){
+      d = 60 + i * 60; i++;
+      anim(el, [{opacity:0, transform:'translateY(18px)', filter:'blur(6px)'},
+                {opacity:1, transform:'none', filter:'none'}], 760, d);
+    });
+
+    // the little amber rule in the kicker draws itself
+    var ki = sl.querySelectorAll('.kicker i');
+    Array.prototype.forEach.call(ki, function(el){
+      anim(el, [{transform:'scaleX(0)'}, {transform:'scaleX(1)'}], 620, 120);
+    });
+
+    // content groups: one stagger per group, starting after the headline
+    var base = 60 + head.length * 60 + 40;
+    GROUPS.forEach(function(sel){
+      var list = sl.querySelectorAll(sel);
+      Array.prototype.forEach.call(list, function(el, k){
+        anim(el, [{opacity:0, transform:'translateY(16px)', filter:'blur(4px)'},
+                  {opacity:1, transform:'none', filter:'none'}], 700, base + k * 70);
+      });
+    });
+
+    // bars grow from the reading edge
+    Array.prototype.forEach.call(sl.querySelectorAll('.hbar .f, .seg .bf'), function(el, k){
+      el.style.transformOrigin = 'left center';
+      anim(el, [{transform:'scaleX(0)'}, {transform:'scaleX(1)'}], 900, base + 120 + k * 60);
+    });
+
+    // numbers count up
+    Array.prototype.forEach.call(sl.querySelectorAll('[data-c]'), function(el){
+      setTimeout(function(){ countUp(el); }, base + 80);
+    });
+  }
+
+  // watch which slide is active, and replay its entrance each time it is entered
+  var slides = Array.prototype.slice.call(document.querySelectorAll('section.slide'));
+  slides.forEach(function(sl){
+    new MutationObserver(function(){
+      if (sl.classList.contains('active')) enter(sl);
+    }).observe(sl, {attributes:true, attributeFilter:['class']});
+  });
+
+  // interactive reveals: pipeline panes, the segment detail panel, the Power BI page swap
+  Array.prototype.forEach.call(document.querySelectorAll('.pane'), function(p){
+    new MutationObserver(function(){
+      if (p.classList.contains('on')) anim(p, [{opacity:0, transform:'translateY(10px)'}, {opacity:1, transform:'none'}], 380, 0);
+    }).observe(p, {attributes:true, attributeFilter:['class']});
+  });
+  var segd = document.querySelector('#segDetail');
+  if (segd) new MutationObserver(function(){
+    anim(segd, [{opacity:0, transform:'translateY(8px)'}, {opacity:1, transform:'none'}], 360, 0);
+  }).observe(segd, {childList:true});
+  var dimg = document.querySelector('#dimg');
+  if (dimg) new MutationObserver(function(){
+    anim(dimg, [{opacity:.15, transform:'scale(.996)'}, {opacity:1, transform:'none'}], 320, 0);
+  }).observe(dimg, {attributes:true, attributeFilter:['src']});
+
+  // if the deck opened straight on a slide, animate it once
+  var first = document.querySelector('section.slide.active');
+  if (first) setTimeout(function(){ enter(first); }, 60);
+})();
 </script>
 </body>
 </html>
